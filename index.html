@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceOS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="theme-dark">
+
+    <div id="auth-screen" class="auth-overlay">
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-target="login-form">Вход</button>
+                <button class="auth-tab" data-target="register-form">Регистрация</button>
+            </div>
+            <form id="login-form" class="auth-form active">
+                <h2>С возвращением</h2>
+                <div class="form-group">
+                    <label>Логин</label>
+                    <input type="text" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Войти</button>
+            </form>
+            <form id="register-form" class="auth-form">
+                <h2>Новый аккаунт</h2>
+                <div class="form-group">
+                    <label>Логин</label>
+                    <input type="text" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-success btn-block">Создать</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="brand">FinanceOS</div>
+            <nav class="side-nav">
+                <button class="nav-item active" data-view="dashboard">📊 Обзор</button>
+                <button class="nav-item" data-view="transactions">📝 Транзакции</button>
+                <button class="nav-item" data-view="analytics">📈 Аналитика</button>
+                <button onclick="FinCore.logout()" class="nav-item logout-btn">🚪 Выход</button>
+            </nav>
+        </aside>
+
+        <main class="workspace">
+            <header class="topbar">
+                <h1 id="page-title">Панель управления</h1>
+                <div class="actions">
+                    <button id="theme-toggle" class="btn btn-sm">🌓 Тема</button>
+                    <button id="export-csv" class="btn btn-sm">💾 Экспорт</button>
+                    <button id="btn-new-tx" class="btn btn-primary">+ Транзакция</button>
+                </div>
+            </header>
+
+            <div class="view-section active" id="view-dashboard">
+                <div class="kpi-grid">
+                    <div class="kpi-card"><span>Баланс</span><div class="kpi-val" id="kpi-net">0 ₽</div></div>
+                    <div class="kpi-card"><span>Доходы</span><div class="kpi-val text-success" id="kpi-inc">0 ₽</div></div>
+                    <div class="kpi-card"><span>Расходы</span><div class="kpi-val text-danger" id="kpi-exp">0 ₽</div></div>
+                </div>
+                <div class="card">
+                    <h3>Движение средств</h3>
+                    <div class="chart-container"><canvas id="cashflow-chart"></canvas></div>
+                </div>
+            </div>
+
+            <div class="view-section" id="view-transactions">
+                <div class="card">
+                    <div class="table-controls">
+                        <input type="text" id="search-tx" placeholder="Поиск...">
+                    </div>
+                    <table class="data-table">
+                        <thead><tr><th>Дата</th><th>Описание</th><th>Сумма</th><th></th></tr></thead>
+                        <tbody id="tx-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="view-section" id="view-analytics">
+                <div class="analytics-grid">
+                    <div class="card"><h3>Расходы</h3><div class="chart-container-small"><canvas id="pie-chart"></canvas></div></div>
+                    <div class="card"><h3>Сводка</h3><div id="stats-summary"></div></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal-tx" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Новая запись</h2>
+                <button class="btn-close">&times;</button>
+            </div>
+            <form id="form-tx">
+                <div class="form-group">
+                    <label>Описание</label>
+                    <input type="text" name="desc" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Категория</label>
+                        <select name="category">
+                            <option value="🛒 Продукты">🛒 Продукты</option>
+                            <option value="🚗 Транспорт">🚗 Транспорт</option>
+                            <option value="🎬 Отдых">🎬 Отдых</option>
+                            <option value="💰 Зарплата">💰 Зарплата</option>
+                            <option value="Другое">Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Тип</label>
+                        <select name="type">
+                            <option value="expense">Расход</option>
+                            <option value="income">Доход</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Сумма</label>
+                    <input type="number" name="amount" required step="0.01">
+                </div>
+                <button type="submit" class="btn btn-success btn-block">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

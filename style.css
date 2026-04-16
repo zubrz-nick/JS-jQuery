@@ -1,0 +1,61 @@
+:root {
+    --brand: #6366f1; --bg-base: #0f172a; --bg-surface: #1e293b;
+    --text-main: #f8fafc; --text-muted: #94a3b8; --success: #10b981; --danger: #ef4444; --border: #334155;
+}
+body.light-theme {
+    --bg-base: #f1f5f9; --bg-surface: #ffffff; --text-main: #1e293b; --text-muted: #64748b; --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: var(--bg-base); color: var(--text-main); height: 100vh; overflow: hidden; }
+
+.app-layout { display: grid; grid-template-columns: 260px 1fr; height: 100vh; filter: blur(20px); pointer-events: none; }
+body.is-authed .app-layout { filter: blur(0); pointer-events: all; }
+body.is-authed #auth-screen { display: none; }
+
+.sidebar { background: var(--bg-surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+.brand { padding: 30px; font-size: 22px; font-weight: 800; }
+.brand span { color: var(--brand); }
+.side-nav { flex-grow: 1; display: flex; flex-direction: column; }
+.nav-item { background: none; border: none; color: var(--text-muted); padding: 16px 30px; text-align: left; cursor: pointer; border-left: 3px solid transparent; }
+.nav-item.active { background: rgba(99, 102, 241, 0.1); color: var(--text-main); border-left-color: var(--brand); }
+.logout-btn { color: var(--danger); border-top: 1px solid var(--border); margin-top: auto; }
+
+.workspace { overflow-y: auto; }
+.topbar { padding: 20px 32px; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(10px); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+
+.view-section { padding: 32px; display: none; max-width: 1400px; margin: 0 auto; }
+.view-section.active { display: block; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 32px; }
+.kpi-card, .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+.kpi-val { font-size: 28px; font-weight: 800; margin-top: 8px; }
+
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-content { background: var(--bg-surface); border-radius: 24px; width: 100%; max-width: 500px; padding: 32px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.btn-close { background: none; border: none; color: white; font-size: 30px; cursor: pointer; line-height: 1; }
+
+
+.chart-container { position: relative; height: 350px; width: 100%; margin-top: 20px; }
+.chart-container-small { position: relative; height: 300px; }
+
+.auth-overlay { position: fixed; inset: 0; background: var(--bg-base); z-index: 3000; display: flex; align-items: center; justify-content: center; }
+.auth-card { background: var(--bg-surface); padding: 40px; border-radius: 24px; width: 100%; max-width: 400px; border: 1px solid var(--border); }
+.auth-tabs { display: flex; gap: 8px; margin-bottom: 24px; background: rgba(0,0,0,0.2); padding: 5px; border-radius: 12px; }
+.auth-tab { flex: 1; border: none; background: none; color: var(--text-muted); padding: 10px; cursor: pointer; border-radius: 8px; font-weight: 600; }
+.auth-tab.active { background: var(--brand); color: white; }
+.auth-form { display: none; }
+.auth-form.active { display: block; }
+
+.form-group { margin-bottom: 20px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+input, select { width: 100%; background: var(--bg-base); border: 1px solid var(--border); color: white; padding: 12px; border-radius: 10px; outline: none; }
+.btn { padding: 12px 24px; border-radius: 10px; border: none; cursor: pointer; font-weight: 700; transition: 0.2s; }
+.btn-primary { background: var(--brand); color: white; }
+.btn-success { background: var(--success); color: white; }
+.btn-block { width: 100%; }
+.btn-sm { background: rgba(255,255,255,0.05); color: white; padding: 8px 16px; font-size: 13px; margin-left: 8px; }
+
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table td, .data-table th { padding: 16px; text-align: left; border-bottom: 1px solid var(--border); }
